@@ -454,6 +454,18 @@ def rem_saved_jobs(request, saved_job_id):
 def job_swipe_decision(request):
     if request.method == 'POST':
         decision = request.POST.get('decision')
-        print('form submitted')
-        print(decision)
+        job_id = request.POST.get('job_id')
+        
+        job = Job.objects.get(
+            id=job_id,
+            is_active=True,
+        )
+
+        swipe, created = JobSwipe.objects.update_or_create(
+            user=request.user,
+            job=job,
+            defaults={"decision": decision},
+        )
+        return redirect('job_feed')
+
     return redirect('job_feed')
