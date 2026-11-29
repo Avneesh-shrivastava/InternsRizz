@@ -579,7 +579,7 @@
                 <p>You'll need to log in again to access your profile and jobs.</p>
             </div>
 
-            <form action="" method="post">
+            <form action="{% url 'logout_view' %}" method="post">
                 {% csrf_token %}
                 <button type="submit" class="logout-btn">Log Out</button>
             </form>
