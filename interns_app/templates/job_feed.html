@@ -779,6 +779,7 @@ nav {
 <section class="job-area" id="job-feed">
 
     {% for job in jobs %}
+    
 
     <div class="job-item" data-job-id="{{ job.id }}"
          {% if not forloop.first %}hidden{% endif %}>
@@ -848,6 +849,7 @@ nav {
         <!-- SWIPE ACTIONS -->
         <form method="post" action="{% url 'job_swipe_decision' %}">
             {% csrf_token %}
+            <input type="hidden" name="job_id" value="{{ job.id }}">
         <div class="swipe-actions">
 
             <button type="submit"
