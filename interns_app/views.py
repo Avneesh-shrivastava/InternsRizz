@@ -10,6 +10,7 @@ from django.http import JsonResponse
 from django.contrib.auth.password_validation import validate_password
 from django.core.exceptions import ValidationError
 from django.db import transaction
+from django.contrib.auth import logout
 
 # Create your views here.
 def home_page(request):
@@ -469,3 +470,7 @@ def job_swipe_decision(request):
         return redirect('job_feed')
 
     return redirect('job_feed')
+
+def logout_view(request):
+    logout(request)
+    return redirect('login_view')
