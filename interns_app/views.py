@@ -306,9 +306,12 @@ def edit_profile(request):
 
 @login_required
 def rec_dashboard(request):
-    
+    jobs_posted = len(Job.objects.all())
+
+
 
     context = {
+      'jobs_posted' : jobs_posted,
       
     }
 
