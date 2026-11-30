@@ -312,7 +312,7 @@ def rec_dashboard(request):
 
     context = {
       'jobs_posted' : jobs_posted,
-      
+
     }
 
     return render(request, 'rec_dashboard.html',context)
@@ -477,3 +477,6 @@ def job_swipe_decision(request):
 def logout_view(request):
     logout(request)
     return redirect('login_view')
+
+def application_prev(request):
+    return render(request, 'application_prev.html')
