@@ -1,0 +1,517 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Application Preview</title>
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: Arial, sans-serif;
+            background: #080b18;
+            color: white;
+        }
+
+        /* MAIN CONTENT */
+
+        .main {
+            width: 100%;
+            padding: 35px;
+        }
+
+        .page-header {
+            margin-bottom: 25px;
+        }
+
+        .page-header h1 {
+            font-size: 28px;
+            margin-bottom: 8px;
+        }
+
+        .page-header p {
+            color: #929bb5;
+            font-size: 14px;
+        }
+
+        /* FORM CONTAINER */
+
+        .application-container {
+            max-width: 1000px;
+            margin: auto;
+        }
+
+        .application-card {
+            background: #11162a;
+            border: 1px solid #222a45;
+            border-radius: 15px;
+            padding: 28px;
+        }
+
+        /* JOB SUMMARY */
+
+        .job-summary {
+            background: #0d1122;
+            border: 1px solid #222a45;
+            border-radius: 12px;
+            padding: 22px;
+            margin-bottom: 28px;
+        }
+
+        .job-summary h2 {
+            font-size: 22px;
+            margin-bottom: 8px;
+        }
+
+        .company {
+            color: #a7aec5;
+            font-size: 15px;
+            margin-bottom: 16px;
+        }
+
+        .job-tags {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+        }
+
+        .tag {
+            background: #1a2038;
+            border: 1px solid #293251;
+            padding: 8px 13px;
+            border-radius: 7px;
+            font-size: 13px;
+            color: #c5cce0;
+        }
+
+        /* SECTION */
+
+        .section {
+            margin-bottom: 30px;
+        }
+
+        .section-title {
+            font-size: 19px;
+            margin-bottom: 18px;
+            padding-bottom: 12px;
+            border-bottom: 1px solid #222a45;
+        }
+
+        /* INPUT GRID */
+
+        .form-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 20px;
+        }
+
+        .form-group {
+            display: flex;
+            flex-direction: column;
+        }
+
+        .form-group.full-width {
+            grid-column: span 2;
+        }
+
+        label {
+            font-size: 14px;
+            margin-bottom: 9px;
+            color: #c5cce0;
+        }
+
+        input,
+        textarea {
+            width: 100%;
+            padding: 13px;
+            border-radius: 8px;
+            border: 1px solid #293251;
+            background: #0d1122;
+            color: white;
+            font-size: 14px;
+            outline: none;
+        }
+
+        input:focus,
+        textarea:focus {
+            border-color: #8b5cf6;
+        }
+
+        input::placeholder,
+        textarea::placeholder {
+            color: #69738f;
+        }
+
+        textarea {
+            resize: vertical;
+            min-height: 150px;
+        }
+
+        /* RESUME */
+
+        .resume-box {
+            background: #0d1122;
+            border: 1px solid #222a45;
+            border-radius: 12px;
+            padding: 20px;
+        }
+
+        .resume-box p {
+            color: #929bb5;
+            font-size: 14px;
+            margin-bottom: 15px;
+            line-height: 1.6;
+        }
+
+        .resume-upload {
+            display: inline-block;
+            padding: 12px 18px;
+            border: 1px solid #8b5cf6;
+            border-radius: 8px;
+            cursor: pointer;
+            color: #c4b5fd;
+            font-size: 14px;
+            transition: 0.3s;
+        }
+
+        .resume-upload:hover {
+            background: #8b5cf6;
+            color: white;
+        }
+
+        .resume-upload input {
+            display: none;
+        }
+
+        .file-name {
+            margin-top: 15px;
+            font-size: 14px;
+            color: #a7aec5;
+            word-break: break-word;
+        }
+
+        /* CONFIRMATION */
+
+        .confirmation {
+            display: flex;
+            align-items: flex-start;
+            gap: 12px;
+            margin-top: 25px;
+        }
+
+        .confirmation input {
+            width: 17px;
+            height: 17px;
+            margin-top: 2px;
+            accent-color: #8b5cf6;
+        }
+
+        .confirmation label {
+            color: #a7aec5;
+            font-size: 14px;
+            line-height: 1.6;
+            margin: 0;
+        }
+
+        /* BUTTONS */
+
+        .buttons {
+            display: flex;
+            justify-content: space-between;
+            gap: 15px;
+            margin-top: 30px;
+        }
+
+        .btn {
+            padding: 13px 22px;
+            border-radius: 8px;
+            text-decoration: none;
+            font-size: 14px;
+            cursor: pointer;
+            transition: 0.3s;
+            border: none;
+            text-align: center;
+        }
+
+        .btn-cancel {
+            background: #1a2038;
+            border: 1px solid #293251;
+            color: #c5cce0;
+        }
+
+        .btn-cancel:hover {
+            background: #252d49;
+        }
+
+        .btn-submit {
+            background: linear-gradient(135deg, #8b5cf6, #3b82f6);
+            color: white;
+            font-weight: bold;
+        }
+
+        .btn-submit:hover {
+            opacity: 0.85;
+            transform: translateY(-1px);
+        }
+
+        /* RESPONSIVE */
+
+        @media (max-width: 700px) {
+
+            .main {
+                width: 100%;
+                padding: 20px 13px;
+            }
+
+            .application-card {
+                padding: 20px;
+            }
+
+            .form-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .form-group.full-width {
+                grid-column: span 1;
+            }
+
+            .page-header h1 {
+                font-size: 23px;
+            }
+
+            .job-summary h2 {
+                font-size: 19px;
+            }
+
+            .buttons {
+                flex-direction: column;
+            }
+
+            .btn {
+                width: 100%;
+            }
+        }
+
+    </style>
+</head>
+
+<body>
+
+    <main class="main">
+
+        <div class="page-header">
+            <h1>Application Preview</h1>
+            <p>Review your details before submitting your application.</p>
+        </div>
+
+        <div class="application-container">
+
+            <div class="application-card">
+
+                <!-- JOB SUMMARY -->
+
+                <div class="job-summary">
+
+                    <h2>Python Developer</h2>
+
+                    <p class="company">ABC Technologies</p>
+
+                    <div class="job-tags">
+                        <span class="tag">Full Time</span>
+                        <span class="tag">Hybrid</span>
+                        <span class="tag">Fresher</span>
+                        <span class="tag">₹3 - 5 LPA</span>
+                    </div>
+
+                </div>
+
+                <!-- APPLICATION FORM -->
+
+                <form method="POST" action="" enctype="multipart/form-data">
+
+                    {% csrf_token %}
+
+                    <!-- PERSONAL INFORMATION -->
+
+                    <div class="section">
+
+                        <h3 class="section-title">Personal Information</h3>
+
+                        <div class="form-grid">
+
+                            <div class="form-group">
+                                <label for="full_name">Full Name</label>
+
+                                <input
+                                    type="text"
+                                    id="full_name"
+                                    name="full_name"
+                                    placeholder="Enter your full name"
+                                    required
+                                >
+                            </div>
+
+                            <div class="form-group">
+                                <label for="email">Email Address</label>
+
+                                <input
+                                    type="email"
+                                    id="email"
+                                    name="email"
+                                    placeholder="Enter your email"
+                                    required
+                                >
+                            </div>
+
+                            <div class="form-group">
+                                <label for="phone">Phone Number</label>
+
+                                <input
+                                    type="tel"
+                                    id="phone"
+                                    name="phone"
+                                    placeholder="Enter your phone number"
+                                    required
+                                >
+                            </div>
+
+                            <div class="form-group">
+                                <label for="location">Location</label>
+
+                                <input
+                                    type="text"
+                                    id="location"
+                                    name="location"
+                                    placeholder="Enter your location"
+                                    required
+                                >
+                            </div>
+
+                        </div>
+
+                    </div>
+
+                    <!-- RESUME -->
+
+                    <div class="section">
+
+                        <h3 class="section-title">Resume</h3>
+
+                        <div class="resume-box">
+
+                            <p>
+                                Upload your resume in PDF, DOC or DOCX format.
+                                Make sure your resume contains your relevant
+                                skills, education and experience.
+                            </p>
+
+                            <label class="resume-upload">
+                                Upload Resume
+
+                                <input
+                                    type="file"
+                                    name="resume"
+                                    id="resume"
+                                    accept=".pdf,.doc,.docx"
+                                    required
+                                >
+                            </label>
+
+                            <div class="file-name" id="file-name">
+                                No file selected
+                            </div>
+
+                        </div>
+
+                    </div>
+
+                    <!-- COVER LETTER -->
+
+                    <div class="section">
+
+                        <h3 class="section-title">Cover Letter</h3>
+
+                        <div class="form-group full-width">
+
+                            <label for="cover_letter">
+                                Why are you interested in this position?
+                            </label>
+
+                            <textarea
+                                id="cover_letter"
+                                name="cover_letter"
+                                placeholder="Write a short cover letter explaining why you are suitable for this job..."
+                            ></textarea>
+
+                        </div>
+
+                    </div>
+
+                    <!-- CONFIRMATION -->
+
+                    <div class="confirmation">
+
+                        <input
+                            type="checkbox"
+                            id="confirm_details"
+                            name="confirm_details"
+                            required
+                        >
+
+                        <label for="confirm_details">
+                            I confirm that the information provided above is
+                            accurate and that my resume represents my
+                            qualifications truthfully.
+                        </label>
+
+                    </div>
+
+                    <!-- BUTTONS -->
+
+                    <div class="buttons">
+
+                        <a href="" class="btn btn-cancel">
+                            Cancel
+                        </a>
+
+                        <button type="submit" class="btn btn-submit">
+                            Submit Application
+                        </button>
+
+                    </div>
+
+                </form>
+
+            </div>
+
+        </div>
+
+    </main>
+
+    <!-- FILE NAME SCRIPT -->
+
+    <script>
+
+        const resumeInput = document.getElementById("resume");
+        const fileName = document.getElementById("file-name");
+
+        resumeInput.addEventListener("change", function() {
+
+            if (this.files.length > 0) {
+                fileName.textContent = this.files[0].name;
+            } else {
+                fileName.textContent = "No file selected";
+            }
+
+        });
+
+    </script>
+
+</body>
+</html>
