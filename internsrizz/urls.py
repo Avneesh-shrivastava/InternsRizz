@@ -39,4 +39,5 @@ urlpatterns = [
     path('rem_saved_jobs/<int:saved_job_id>/',rem_saved_jobs , name='rem_saved_jobs'),
     path('job_swipe_decision/', job_swipe_decision , name='job_swipe_decision'),
     path('logout/', logout_view, name="logout_view"),
+    path('app-prev/', application_prev, name="application_prev"),
 ]
