@@ -479,4 +479,5 @@ def logout_view(request):
     return redirect('login_view')
 
 def application_prev(request):
+    
     return render(request, 'application_prev.html')
