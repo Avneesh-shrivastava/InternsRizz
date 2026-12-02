@@ -480,5 +480,5 @@ def logout_view(request):
 
 def application_prev(request):
     profile = Profile.objects.get(user=request.user)
-
+    
     return render(request, 'application_prev.html', {'profile': profile, 'user':request.user})
