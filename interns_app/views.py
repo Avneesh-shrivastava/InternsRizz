@@ -479,5 +479,6 @@ def logout_view(request):
     return redirect('login_view')
 
 def application_prev(request):
-    
-    return render(request, 'application_prev.html')
+    profile = Profile.objects.get(user=request.user)
+
+    return render(request, 'application_prev.html', {'profile': profile, 'user':request.user})
