@@ -421,10 +421,12 @@
                     <div class="actions">
                         <form method="POST" action="{% url 'application_prev' %}">
                             {% csrf_token %}
-                            <input type="hidden" name="job_id" value="{{swipe.id}}">
-                        <button type="submit"><a  href="/app-prev" class="btn apply-btn">
+                            
+                        <a  href="/app-prev" class="btn apply-btn"><button class="btn apply-btn" type="submit">
+                            <input type="hidden" name="job_id" value="{{swipe.job.id}}">
                             Apply Now
-                        </a></button>
+                            </button>
+                        </a>
                         </form>
 
                         <!-- <form method="POST" action="">
