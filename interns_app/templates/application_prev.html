@@ -298,14 +298,42 @@
             }
         }
 
+
+
+        .back-btn {
+    padding: 12px 20px;
+    background: #1a2038;
+    color: #c5cce0;
+    border: 1px solid #293251;
+    border-radius: 8px;
+    font-size: 14px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: 0.3s;
+    margin: 20px;
+    display:flex;
+
+}
+
+.back-btn:hover {
+    background: #252d49;
+    border-color: #8b5cf6;
+}
+
+
+
     </style>
 </head>
 
 <body>
 
+    <button type="button" class="back-btn" onclick="history.back()">
+    ← Go Back
+    </button>
     <main class="main">
 
         <div class="page-header">
+
             <h1>Application Preview</h1>
             <p>Review your details before submitting your application.</p>
         </div>
