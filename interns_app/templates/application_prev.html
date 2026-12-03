@@ -440,18 +440,21 @@
                                 Make sure your resume contains your relevant
                                 skills, education and experience. -->
                             </p>
+
+                            <a href="{{profile.resume.url}}" target="_blank">
                             <div>
                             <label class="resume-upload">
                             <div style="width: 50px; height: 50px; background-color: #3498db; border-radius: 15px; justify-content: center; 
                             align-items: center; display: flex;">
                                 <div style="font-size: 18px; font-weight: bold; color: white;">PDF</div>
+                            
                             </div>
 
                             {% if profile.resume  %}
                                 <p>{{profile.resume.url}}</p>
                             {% endif %}
                             </label>
-                            </div>
+                            </div></a>
 
                             <label class="resume-upload">
 
@@ -468,10 +471,11 @@
                                 >
                             </label>
                             
-
+                            {% if not profile.resume %}
                             <div class="file-name" id="file-name">
                                 No file selected
                             </div>
+                            {% endif %}
 
                         
   
