@@ -479,8 +479,15 @@ def logout_view(request):
     return redirect('login_view')
 
 def application_prev(request):
+    job = []
+    job_id = 0
     profile = Profile.objects.get(user=request.user)
     if request.method == 'POST':
         job_id = request.POST.get('job_id')
         print(job_id)
-    return render(request, 'application_prev.html', {'profile': profile, 'user':request.user})
+        # return redirect('application_prev')
+    
+    job = Job.objects.get(id=job_id)
+    print(job)
+        
+    return render(request, 'application_prev.html', {'profile': profile, 'user':request.user, 'job':job})
