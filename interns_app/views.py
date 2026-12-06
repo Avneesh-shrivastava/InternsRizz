@@ -478,15 +478,19 @@ def logout_view(request):
     logout(request)
     return redirect('login_view')
 
+@login_required
 def application_prev(request):
     job = []
     job_id = 0
     profile = Profile.objects.get(user=request.user)
     if request.method == 'POST':
-        job_id = request.POST.get('job_id')
+        job_id = request.POST.get('job_id') 
         print(job_id)
-        # return redirect('application_prev')
-    
+        request.session['job'] = job_id
+        return redirect('application_prev')
+
+    if request.session:
+        job_id = request.session.get('job')
     job = Job.objects.get(id=job_id)
     print(job)
         
