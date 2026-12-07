@@ -40,4 +40,5 @@ urlpatterns = [
     path('job_swipe_decision/', job_swipe_decision , name='job_swipe_decision'),
     path('logout/', logout_view, name="logout_view"),
     path('app-prev/', application_prev, name="application_prev"),
+    path('app-submit/', app_submit, name='app_submit')
 ]
