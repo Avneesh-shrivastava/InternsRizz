@@ -496,3 +496,6 @@ def application_prev(request):
     print(job)
         
     return render(request, 'application_prev.html', {'profile': profile, 'user':request.user, 'job':job})
+
+def app_submit(request):
+    return render('job_feed')
