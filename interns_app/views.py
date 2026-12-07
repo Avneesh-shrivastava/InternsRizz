@@ -306,7 +306,8 @@ def edit_profile(request):
 
 @login_required
 def rec_dashboard(request):
-    jobs_posted = len(Job.objects.all())
+    company_name = request.user.recruiterprofile.company.name
+    jobs_posted = len(Job.objects.filter(company=company_name))
 
 
 
